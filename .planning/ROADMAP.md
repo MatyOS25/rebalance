@@ -28,12 +28,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. vlan_state table exists in MySQL with InnoDB storage engine, proper indexes, and can be confirmed with SHOW CREATE TABLE
   3. System loads VLAN definitions from a TOML config file and rejects startup if required fields (vlan_id, max_sessions) are missing
   4. Every decision the system makes writes a structured JSON log line with timestamp, username, vlan_id, session_count, bandwidth_pct, and reason
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 01-01: MySQL schema (vlan_state DDL, InnoDB, indexes) and database user setup
-- [ ] 01-02: TOML config loader with validation and db/queries.py centralized SQL module
-- [ ] 01-03: DBUtils connection pool initialization, structured JSON logging via structlog
+- [ ] 01-01-PLAN.md — Project scaffolding, pydantic config models, TOML config loader with validation
+- [ ] 01-02-PLAN.md — SQLAlchemy connection pool, vlan_state DDL (InnoDB), centralized queries, structlog dual-output logging
 
 ### Phase 2: Monitoring Daemon
 **Goal**: A running systemd service keeps vlan_state current with real radacct data, detects stale sessions, and alerts on threshold breaches
@@ -93,7 +92,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/3 | Not started | - |
+| 1. Foundation | 0/2 | Not started | - |
 | 2. Monitoring Daemon | 0/3 | Not started | - |
 | 3. Auth Hook | 0/4 | Not started | - |
 | 4. Hardening | 0/3 | Not started | - |
