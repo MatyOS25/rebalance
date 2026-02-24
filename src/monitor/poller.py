@@ -24,13 +24,58 @@ from sqlalchemy import Engine
 
 from src.config.loader import load_config
 from src.db.queries import AGGREGATE_SESSIONS_BY_VLAN, UPDATE_VLAN_STATE_COUNTERS
-from src.models.config import AppConfig
+from src.db.schema import sync_vlans_from_config
+from src.models.config import AppConfig, VLANConfig
 
 # Bandwidth conversion constants (Pitfall 6 — use metric Mbps, not MiB)
 BITS_PER_BYTE = 8
 BITS_PER_MEGABIT = 1_000_000
 
 logger = structlog.get_logger()
+
+
+def _check_thresholds(
+    log: structlog.stdlib.BoundLogger,
+    vlan: VLANConfig,
+    current_users: int,
+    bandwidth_pct: float,
+) -> None:
+    """Emit structured warning log events when a VLAN exceeds its threshold.
+
+    Checks both session load (current_users / max_sessions) and bandwidth_pct
+    against vlan.warning_threshold_pct. Two separate warning events are emitted
+    so operators can distinguish session saturation from bandwidth saturation in
+    alerts and dashboards.
+
+    Called for every VLAN on every poll tick, after counters are computed and
+    before the UPSERT. Only emits warnings when the threshold is exceeded, so
+    normal ticks produce no extra log output.
+
+    Args:
+        log:           structlog logger (bound with any per-tick context).
+        vlan:          VLANConfig for the current VLAN being checked.
+        current_users: Active session count from the radacct aggregation.
+        bandwidth_pct: Aggregate bandwidth as percentage of max_bandwidth_mbps.
+    """
+    session_pct = (current_users / vlan.max_sessions) * 100 if vlan.max_sessions > 0 else 0.0
+    if session_pct >= vlan.warning_threshold_pct:
+        log.warning(
+            "vlan.session_threshold_exceeded",
+            vlan_id=vlan.vlan_id,
+            vlan_name=vlan.name,
+            current_users=current_users,
+            max_users=vlan.max_sessions,
+            session_pct=round(session_pct, 1),
+            warning_threshold_pct=vlan.warning_threshold_pct,
+        )
+    if bandwidth_pct >= vlan.warning_threshold_pct:
+        log.warning(
+            "vlan.bandwidth_threshold_exceeded",
+            vlan_id=vlan.vlan_id,
+            vlan_name=vlan.name,
+            bandwidth_pct=round(bandwidth_pct, 1),
+            warning_threshold_pct=vlan.warning_threshold_pct,
+        )
 
 
 def poll_and_update(
@@ -58,7 +103,16 @@ def poll_and_update(
             new_config = load_config()
             config_ref[0] = new_config
             reload_flag.clear()
-            logger.info("daemon.config_reloaded")
+            # Sync new VLAN active states to DB immediately so that a VLAN set to
+            # active=false in vlans.toml gets is_active=0 written without waiting
+            # for the next poll's UPSERT cycle to overwrite it.
+            sync_vlans_from_config(engine, new_config.vlans)
+            inactive_ids = [v.vlan_id for v in new_config.vlans if not v.active]
+            logger.info(
+                "daemon.config_reloaded",
+                vlan_count=len(new_config.vlans),
+                inactive_vlan_ids=inactive_ids,
+            )
         except SystemExit:
             # load_config calls sys.exit(1) on error; catch to keep daemon alive
             reload_flag.clear()
@@ -132,6 +186,10 @@ def poll_and_update(
                     )
                 else:
                     bandwidth_pct = 0.0
+
+                # Check session and bandwidth thresholds — emits structured
+                # warning events (MON-04) if either threshold is exceeded.
+                _check_thresholds(logger, vlan, session_count, bandwidth_pct)
 
                 conn.execute(
                     UPDATE_VLAN_STATE_COUNTERS,

@@ -1,0 +1,25 @@
+[Unit]
+Description=RADIUS VLAN Rebalancer Monitoring Daemon
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=radius
+WorkingDirectory=/opt/radius-rebalancer
+ExecStart=/opt/radius-rebalancer/venv/bin/python -m src.monitor.daemon
+Restart=on-failure
+RestartSec=5s
+
+# Disable Python stdout buffering so structlog JSON appears immediately in journald
+# Without this, logs appear in batches or only on crash (Pitfall 2)
+Environment=PYTHONUNBUFFERED=1
+
+# stdout/stderr captured by journald automatically
+# structlog writes JSON to stdout in production mode (dev_mode=False)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=radius-rebalancer
+
+[Install]
+WantedBy=multi-user.target
