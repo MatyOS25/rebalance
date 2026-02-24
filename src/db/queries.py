@@ -77,3 +77,63 @@ SELECT_VLAN_BY_ID = text(
     WHERE vlan_id = :vlan_id
     """
 )
+
+# ---------------------------------------------------------------------------
+# radacct aggregation — monitoring daemon
+# ---------------------------------------------------------------------------
+
+# Aggregate active non-stale radacct sessions per VLAN.
+#
+# Joins radacct -> radusergroup -> radgroupreply to resolve VLAN ID from the
+# Tunnel-Private-Group-Id attribute. Only sessions with no stop time and a
+# recent AcctUpdateTime (within :stale_threshold seconds) are counted.
+#
+# total_session_time is summed so the poller can compute average bandwidth as
+# bytes/session_time (average rate per session, not cumulative). This avoids
+# cumulative byte counters from long-lived sessions distorting bandwidth_pct.
+AGGREGATE_SESSIONS_BY_VLAN = text(
+    """
+    SELECT
+        CAST(rgr.value AS UNSIGNED) AS vlan_id,
+        COUNT(ra.radacctid) AS session_count,
+        COALESCE(SUM(ra.acctinputoctets), 0) AS total_input_bytes,
+        COALESCE(SUM(ra.acctoutputoctets), 0) AS total_output_bytes,
+        COALESCE(SUM(ra.acctsessiontime), 0) AS total_session_time
+    FROM radius.radacct ra
+    JOIN radius.radusergroup rug ON ra.username = rug.username
+    JOIN radius.radgroupreply rgr ON rug.groupname = rgr.groupname
+        AND rgr.attribute = 'Tunnel-Private-Group-Id'
+    WHERE
+        ra.acctstoptime IS NULL
+        AND ra.acctupdatetime > NOW() - INTERVAL :stale_threshold SECOND
+    GROUP BY CAST(rgr.value AS UNSIGNED)
+    """
+)
+
+# ---------------------------------------------------------------------------
+# vlan_state runtime counters UPDATE — monitoring daemon
+# ---------------------------------------------------------------------------
+
+# Upsert vlan_state with live session counts and bandwidth metrics.
+# ON DUPLICATE KEY UPDATE only touches runtime counter fields. Static config
+# fields (max_users, max_bandwidth_mbps, warning_threshold_pct, priority) are
+# managed by sync_vlans_from_config at startup via UPSERT_VLAN_STATE — not here.
+UPDATE_VLAN_STATE_COUNTERS = text(
+    """
+    INSERT INTO rebalancer.vlan_state (
+        vlan_id, vlan_name, current_users, max_users,
+        bandwidth_in_mbps, bandwidth_out_mbps, bandwidth_pct,
+        max_bandwidth_mbps, warning_threshold_pct, priority, is_active
+    ) VALUES (
+        :vlan_id, :vlan_name, :current_users, :max_users,
+        :bandwidth_in_mbps, :bandwidth_out_mbps, :bandwidth_pct,
+        :max_bandwidth_mbps, :warning_threshold_pct, :priority, :is_active
+    )
+    ON DUPLICATE KEY UPDATE
+        current_users      = VALUES(current_users),
+        bandwidth_in_mbps  = VALUES(bandwidth_in_mbps),
+        bandwidth_out_mbps = VALUES(bandwidth_out_mbps),
+        bandwidth_pct      = VALUES(bandwidth_pct),
+        is_active          = VALUES(is_active)
+    """
+)
