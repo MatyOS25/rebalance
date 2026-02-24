@@ -1,0 +1,11 @@
+[database]
+host = "localhost"
+port = 3306
+user = "radius"
+password = "radpass"
+radius_db = "radius"
+rebalancer_db = "rebalancer"
+pool_size = 10
+max_overflow = 5
+pool_timeout = 5.0
+pool_recycle = 3600

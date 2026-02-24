@@ -1,0 +1,6 @@
+[logging]
+level = "INFO"
+log_file = "/var/log/radius-rebalancer/rebalancer.log"
+max_bytes = 52428800
+backup_count = 5
+dev_mode = false

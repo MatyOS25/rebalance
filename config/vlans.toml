@@ -1,0 +1,15 @@
+[[vlans]]
+vlan_id = 10
+name = "VLAN-Events-A"
+max_sessions = 2500
+max_bandwidth_mbps = 1000.0
+warning_threshold_pct = 80
+priority = 1
+
+[[vlans]]
+vlan_id = 20
+name = "VLAN-Events-B"
+max_sessions = 2500
+max_bandwidth_mbps = 1000.0
+warning_threshold_pct = 80
+priority = 1
