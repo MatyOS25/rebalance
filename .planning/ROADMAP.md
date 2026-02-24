@@ -12,7 +12,7 @@ A backend service that automates VLAN assignment for 10,000+ concurrent users at
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - MySQL schema, TOML config loading, structured logging, and connection pool
+- [x] **Phase 1: Foundation** - MySQL schema, TOML config loading, structured logging, and connection pool
 - [ ] **Phase 2: Monitoring Daemon** - Background service that polls radacct and maintains the vlan_state health snapshot
 - [ ] **Phase 3: Auth Hook** - FreeRADIUS rlm_python hook that assigns users to VLANs and applies rate limits at authentication
 - [ ] **Phase 4: Hardening** - Concurrent load validation to confirm the system survives event-scale authentication rates
@@ -32,7 +32,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [x] 01-01-PLAN.md — Project scaffolding, pydantic config models, TOML config loader with validation
-- [ ] 01-02-PLAN.md — SQLAlchemy connection pool, vlan_state DDL (InnoDB), centralized queries, structlog dual-output logging
+- [x] 01-02-PLAN.md — SQLAlchemy connection pool, vlan_state DDL (InnoDB), centralized queries, structlog dual-output logging
 
 ### Phase 2: Monitoring Daemon
 **Goal**: A running systemd service keeps vlan_state current with real radacct data, detects stale sessions, and alerts on threshold breaches
@@ -92,7 +92,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 1/2 | In progress | - |
+| 1. Foundation | 2/2 | Complete | 2026-02-24 |
 | 2. Monitoring Daemon | 0/3 | Not started | - |
 | 3. Auth Hook | 0/4 | Not started | - |
 | 4. Hardening | 0/3 | Not started | - |

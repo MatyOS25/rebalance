@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Foundation
 
-- [ ] **FOUN-01**: System connects to FreeRADIUS MySQL with connection pooling (handles pool exhaustion gracefully)
+- [x] **FOUN-01**: System connects to FreeRADIUS MySQL with connection pooling (handles pool exhaustion gracefully)
 - [x] **FOUN-02**: System loads VLAN definitions from JSON/YAML config file (vlan_id, max_sessions, max_bandwidth_mbps, warning_threshold_pct per VLAN)
-- [ ] **FOUN-03**: Every assignment decision is logged as structured JSON (timestamp, username, vlan_id, session_count, bandwidth_pct, reason)
-- [ ] **FOUN-04**: Custom vlan_state table created in MySQL (InnoDB) for pre-computed VLAN load data with proper indexes
+- [x] **FOUN-03**: Every assignment decision is logged as structured JSON (timestamp, username, vlan_id, session_count, bandwidth_pct, reason)
+- [x] **FOUN-04**: Custom vlan_state table created in MySQL (InnoDB) for pre-computed VLAN load data with proper indexes
 
 ### Auth Hook
 
@@ -71,10 +71,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUN-01 | Phase 1 | Pending |
+| FOUN-01 | Phase 1 | Complete (01-02) |
 | FOUN-02 | Phase 1 | Complete (01-01) |
-| FOUN-03 | Phase 1 | Pending |
-| FOUN-04 | Phase 1 | Pending |
+| FOUN-03 | Phase 1 | Complete (01-02) |
+| FOUN-04 | Phase 1 | Complete (01-02) |
 | HOOK-01 | Phase 3 | Pending |
 | HOOK-02 | Phase 3 | Pending |
 | HOOK-03 | Phase 3 | Pending |
@@ -98,4 +98,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-24*
-*Last updated: 2026-02-24 after roadmap creation — all requirements mapped*
+*Last updated: 2026-02-24 after 01-02 — FOUN-01, FOUN-03, FOUN-04 marked complete; all Phase 1 requirements complete*
