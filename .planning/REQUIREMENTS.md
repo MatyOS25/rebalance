@@ -34,9 +34,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **MON-01**: Background daemon polls radacct for active sessions per VLAN at configurable interval (default 30s)
 - [x] **MON-02**: Daemon tracks bandwidth usage per VLAN from radacct interim-update octets
 - [x] **MON-03**: Stale session detection and cleanup (sessions without AcctUpdateTime beyond configurable threshold)
-- [ ] **MON-04**: Threshold alerting via structured logs when VLAN exceeds configurable capacity percentage
-- [ ] **MON-05**: VLAN exclusion mode — mark VLAN as out-of-rotation without service restart (config reload)
-- [ ] **MON-06**: Daemon runs as systemd service with auto-restart and journal logging
+- [x] **MON-04**: Threshold alerting via structured logs when VLAN exceeds configurable capacity percentage
+- [x] **MON-05**: VLAN exclusion mode — mark VLAN as out-of-rotation without service restart (config reload)
+- [x] **MON-06**: Daemon runs as systemd service with auto-restart and journal logging
 
 ## v2 Requirements
 
@@ -87,9 +87,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MON-01 | Phase 2 | Complete (02-01) |
 | MON-02 | Phase 2 | Complete (02-01) |
 | MON-03 | Phase 2 | Complete (02-01) |
-| MON-04 | Phase 2 | Pending |
-| MON-05 | Phase 2 | Pending |
-| MON-06 | Phase 2 | Pending |
+| MON-04 | Phase 2 | Complete |
+| MON-05 | Phase 2 | Complete |
+| MON-06 | Phase 2 | Complete |
 
 **Coverage:**
 - v1 requirements: 19 total

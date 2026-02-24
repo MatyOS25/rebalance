@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 2 of 4 (Monitoring Daemon)
-Plan: 1 of 2 in current phase
-Status: In progress
-Last activity: 2026-02-24 — Completed 02-01: MonitoringConfig, VLANConfig.active, radacct aggregation query, poll_and_update function
+Plan: 2 of 2 in current phase (COMPLETE)
+Status: Phase 2 complete — ready for Phase 3
+Last activity: 2026-02-24 — Completed 02-02: daemon.py BlockingScheduler entry point, threshold alerting in poller, systemd unit file
 
-Progress: [███░░░░░░░] 25%
+Progress: [█████░░░░░] 50%
 
 ## Performance Metrics
 
@@ -28,10 +28,10 @@ Progress: [███░░░░░░░] 25%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 2 | 17 min | 8.5 min |
-| 02-monitoring-daemon | 1 | 3 min | 3 min |
+| 02-monitoring-daemon | 2 | 9 min | 4.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (15 min), 01-02 (2 min), 02-01 (3 min)
+- Last 5 plans: 01-01 (15 min), 01-02 (2 min), 02-01 (3 min), 02-02 (6 min)
 - Trend: -
 
 *Updated after each plan completion*
@@ -56,6 +56,9 @@ Recent decisions affecting current work:
 - [02-01] monitoring.toml is optional in loader — missing file prints DEBUG to stderr but does not abort startup; MonitoringConfig defaults are production-safe
 - [02-01] SIGHUP reload uses threading.Event + single-element list (config_ref) — no shared globals or locks needed
 - [02-01] UPDATE_VLAN_STATE_COUNTERS ON DUPLICATE KEY UPDATE touches only runtime fields — static config fields owned by UPSERT_VLAN_STATE at startup
+- [Phase 02-02]: BlockingScheduler used as process lifetime — scheduler IS the process, blocks main thread until shutdown()
+- [Phase 02-02]: SIGHUP handler sets threading.Event flag only — no I/O inside signal handler to prevent deadlock
+- [Phase 02-02]: SIGHUP reload calls sync_vlans_from_config immediately — inactive VLANs get is_active=0 without waiting for next poll cycle
 
 ### Pending Todos
 
@@ -70,5 +73,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 02-01-PLAN.md — MonitoringConfig, VLANConfig.active, radacct aggregation query, poll_and_update function; ready for 02-02 daemon entrypoint
+Stopped at: Completed 02-02-PLAN.md — daemon.py BlockingScheduler entry point, threshold alerting in poller, systemd unit; Phase 2 monitoring daemon complete; ready for Phase 3
 Resume file: None
