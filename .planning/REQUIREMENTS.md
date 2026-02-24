@@ -10,7 +10,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Foundation
 
 - [ ] **FOUN-01**: System connects to FreeRADIUS MySQL with connection pooling (handles pool exhaustion gracefully)
-- [ ] **FOUN-02**: System loads VLAN definitions from JSON/YAML config file (vlan_id, max_sessions, max_bandwidth_mbps, warning_threshold_pct per VLAN)
+- [x] **FOUN-02**: System loads VLAN definitions from JSON/YAML config file (vlan_id, max_sessions, max_bandwidth_mbps, warning_threshold_pct per VLAN)
 - [ ] **FOUN-03**: Every assignment decision is logged as structured JSON (timestamp, username, vlan_id, session_count, bandwidth_pct, reason)
 - [ ] **FOUN-04**: Custom vlan_state table created in MySQL (InnoDB) for pre-computed VLAN load data with proper indexes
 
@@ -72,7 +72,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | FOUN-01 | Phase 1 | Pending |
-| FOUN-02 | Phase 1 | Pending |
+| FOUN-02 | Phase 1 | Complete (01-01) |
 | FOUN-03 | Phase 1 | Pending |
 | FOUN-04 | Phase 1 | Pending |
 | HOOK-01 | Phase 3 | Pending |

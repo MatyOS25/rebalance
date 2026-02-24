@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans:** 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project scaffolding, pydantic config models, TOML config loader with validation
+- [x] 01-01-PLAN.md — Project scaffolding, pydantic config models, TOML config loader with validation
 - [ ] 01-02-PLAN.md — SQLAlchemy connection pool, vlan_state DDL (InnoDB), centralized queries, structlog dual-output logging
 
 ### Phase 2: Monitoring Daemon
@@ -92,7 +92,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Not started | - |
+| 1. Foundation | 1/2 | In progress | - |
 | 2. Monitoring Daemon | 0/3 | Not started | - |
 | 3. Auth Hook | 0/4 | Not started | - |
 | 4. Hardening | 0/3 | Not started | - |

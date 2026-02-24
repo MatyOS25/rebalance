@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 1 of 4 (Foundation)
-Plan: 0 of 3 in current phase
-Status: Ready to plan
-Last activity: 2026-02-24 — Roadmap created; research complete; ready for Phase 1 planning
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-02-24 — Completed 01-01: project skeleton, pydantic config models, TOML loader
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] 8%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0 hours
+- Total plans completed: 1
+- Average duration: 15 min
+- Total execution time: 0.25 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-foundation | 1 | 15 min | 15 min |
 
 **Recent Trend:**
-- Last 5 plans: none yet
+- Last 5 plans: 01-01 (15 min)
 - Trend: -
 
 *Updated after each plan completion*
@@ -45,6 +45,9 @@ Recent decisions affecting current work:
 - Architecture: Two-process system (hook + daemon) communicating exclusively through MySQL vlan_state table; no IPC, no shared memory
 - Hook integration: rlm_python only — rlm_exec is categorically prohibited (forks per auth, causes server failure under load)
 - Schema: vlan_state must be InnoDB; radacct MyISAM must be converted before going live (table-level locking kills performance)
+- [01-01] Config loader uses plain dict merge (merged.update(raw)) per file rather than pydantic-settings TomlConfigSettingsSource — simpler, explicit, avoids complexity for 3-file fixed layout
+- [01-01] load_config() defaults to /etc/radius-rebalancer but is overridable; dev/test passes "config" string
+- [01-01] VLANConfig.priority defaults to 1 for tiebreaking in VLAN selection algorithm (Plan 03)
 
 ### Pending Todos
 
@@ -59,5 +62,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Roadmap created; all files written; ready to run /gsd:plan-phase 1
+Stopped at: Completed 01-01-PLAN.md — project skeleton + TOML config system; ready for 01-02 (SQLAlchemy pool, DDL, structlog)
 Resume file: None
