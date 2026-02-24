@@ -47,7 +47,7 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Config model extensions (MonitoringConfig, VLANConfig.active), radacct aggregation query, poll_and_update function with bandwidth calculation
+- [x] 02-01-PLAN.md — Config model extensions (MonitoringConfig, VLANConfig.active), radacct aggregation query, poll_and_update function with bandwidth calculation
 - [ ] 02-02-PLAN.md — Daemon entry point (BlockingScheduler, signal handlers), threshold alerting, SIGHUP config reload, systemd unit file
 
 ### Phase 3: Auth Hook
@@ -92,6 +92,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-02-24 |
-| 2. Monitoring Daemon | 0/2 | Not started | - |
+| 2. Monitoring Daemon | 1/2 | In progress | - |
 | 3. Auth Hook | 0/4 | Not started | - |
 | 4. Hardening | 0/3 | Not started | - |

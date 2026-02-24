@@ -27,13 +27,13 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **RATE-01**: Per-user download/upload rate limits returned in RADIUS auth reply (vendor-specific attributes: Mikrotik-Rate-Limit, WISPr-Bandwidth, or Cisco-AVPair)
 - [ ] **RATE-02**: Rate limit profiles configurable per-VLAN or per-user-group in config file
-- [ ] **RATE-03**: Per-VLAN aggregate bandwidth tracked in monitoring service as input for selection algorithm
+- [x] **RATE-03**: Per-VLAN aggregate bandwidth tracked in monitoring service as input for selection algorithm
 
 ### Monitoring Service
 
-- [ ] **MON-01**: Background daemon polls radacct for active sessions per VLAN at configurable interval (default 30s)
-- [ ] **MON-02**: Daemon tracks bandwidth usage per VLAN from radacct interim-update octets
-- [ ] **MON-03**: Stale session detection and cleanup (sessions without AcctUpdateTime beyond configurable threshold)
+- [x] **MON-01**: Background daemon polls radacct for active sessions per VLAN at configurable interval (default 30s)
+- [x] **MON-02**: Daemon tracks bandwidth usage per VLAN from radacct interim-update octets
+- [x] **MON-03**: Stale session detection and cleanup (sessions without AcctUpdateTime beyond configurable threshold)
 - [ ] **MON-04**: Threshold alerting via structured logs when VLAN exceeds configurable capacity percentage
 - [ ] **MON-05**: VLAN exclusion mode — mark VLAN as out-of-rotation without service restart (config reload)
 - [ ] **MON-06**: Daemon runs as systemd service with auto-restart and journal logging
@@ -83,10 +83,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HOOK-06 | Phase 3 | Pending |
 | RATE-01 | Phase 3 | Pending |
 | RATE-02 | Phase 3 | Pending |
-| RATE-03 | Phase 2 | Pending |
-| MON-01 | Phase 2 | Pending |
-| MON-02 | Phase 2 | Pending |
-| MON-03 | Phase 2 | Pending |
+| RATE-03 | Phase 2 | Complete (02-01) |
+| MON-01 | Phase 2 | Complete (02-01) |
+| MON-02 | Phase 2 | Complete (02-01) |
+| MON-03 | Phase 2 | Complete (02-01) |
 | MON-04 | Phase 2 | Pending |
 | MON-05 | Phase 2 | Pending |
 | MON-06 | Phase 2 | Pending |
@@ -98,4 +98,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-24*
-*Last updated: 2026-02-24 after 01-02 — FOUN-01, FOUN-03, FOUN-04 marked complete; all Phase 1 requirements complete*
+*Last updated: 2026-02-24 after 02-01 — MON-01, MON-02, MON-03, RATE-03 marked complete; polling core implemented*
