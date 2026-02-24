@@ -1,0 +1,3 @@
+[monitoring]
+poll_interval_seconds = 30
+stale_session_threshold_seconds = 300

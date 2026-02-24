@@ -11,8 +11,8 @@ from pydantic import BaseModel, field_validator
 class VLANConfig(BaseModel):
     """Configuration for a single VLAN entry.
 
-    All fields except priority are required. The config loader will reject
-    startup if any required field is missing from vlans.toml.
+    All fields except priority and active are required. The config loader will
+    reject startup if any required field is missing from vlans.toml.
     """
 
     vlan_id: int
@@ -21,6 +21,7 @@ class VLANConfig(BaseModel):
     max_bandwidth_mbps: float
     warning_threshold_pct: int
     priority: int = 1  # optional, default 1 — used for tiebreaking in VLAN selection
+    active: bool = True  # optional, default True — set to false to exclude VLAN from assignment
 
     @field_validator("warning_threshold_pct")
     @classmethod
@@ -30,6 +31,18 @@ class VLANConfig(BaseModel):
                 f"warning_threshold_pct must be between 0 and 100, got {v}"
             )
         return v
+
+
+class MonitoringConfig(BaseModel):
+    """Configuration for the monitoring daemon polling behavior.
+
+    Controls how frequently radacct is polled and when sessions are considered
+    stale. Stale sessions (no AcctUpdateTime beyond the threshold) are excluded
+    from VLAN load counts to prevent ghost sessions from skewing the data.
+    """
+
+    poll_interval_seconds: int = 30  # MON-01 default: poll every 30 seconds
+    stale_session_threshold_seconds: int = 300  # MON-03 default: 5 minutes
 
 
 class DatabaseConfig(BaseModel):
@@ -80,15 +93,17 @@ class LoggingConfig(BaseModel):
 class AppConfig(BaseModel):
     """Root configuration model that composes all config sections.
 
-    Populated by loading three TOML files:
-      - database.toml  -> database section
-      - vlans.toml     -> vlans array
-      - logging.toml   -> logging section
+    Populated by loading TOML files:
+      - database.toml    -> database section
+      - vlans.toml       -> vlans array
+      - logging.toml     -> logging section
+      - monitoring.toml  -> monitoring section (optional — defaults apply if absent)
     """
 
     database: DatabaseConfig
     vlans: list[VLANConfig]
     logging: LoggingConfig
+    monitoring: MonitoringConfig = MonitoringConfig()  # optional — default applies if monitoring.toml absent
 
     @field_validator("vlans")
     @classmethod

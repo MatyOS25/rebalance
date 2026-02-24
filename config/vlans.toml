@@ -5,6 +5,7 @@ max_sessions = 2500
 max_bandwidth_mbps = 1000.0
 warning_threshold_pct = 80
 priority = 1
+active = true
 
 [[vlans]]
 vlan_id = 20
@@ -13,3 +14,4 @@ max_sessions = 2500
 max_bandwidth_mbps = 1000.0
 warning_threshold_pct = 80
 priority = 1
+active = true
