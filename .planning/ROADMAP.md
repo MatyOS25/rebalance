@@ -44,12 +44,11 @@ Plans:
   3. Structured log alert fires when a VLAN exceeds its configured capacity percentage threshold
   4. A VLAN can be marked out-of-rotation by editing the config file and sending SIGHUP, without restarting the daemon
   5. Daemon runs as a systemd service with auto-restart and appears in journalctl output
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 02-01: APScheduler polling loop, radacct aggregation query, vlan_state UPSERT
-- [ ] 02-02: Stale session expiry logic, threshold alerting, VLAN exclusion via SIGHUP config reload
-- [ ] 02-03: systemd unit file, journal logging integration, daemon lifecycle management
+- [ ] 02-01-PLAN.md — Config model extensions (MonitoringConfig, VLANConfig.active), radacct aggregation query, poll_and_update function with bandwidth calculation
+- [ ] 02-02-PLAN.md — Daemon entry point (BlockingScheduler, signal handlers), threshold alerting, SIGHUP config reload, systemd unit file
 
 ### Phase 3: Auth Hook
 **Goal**: Every FreeRADIUS authentication assigns the user to the least-loaded VLAN in under 100ms, returns rate limit attributes, and never blocks authentication even when MySQL is unavailable
@@ -88,11 +87,11 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-02-24 |
-| 2. Monitoring Daemon | 0/3 | Not started | - |
+| 2. Monitoring Daemon | 0/2 | Not started | - |
 | 3. Auth Hook | 0/4 | Not started | - |
 | 4. Hardening | 0/3 | Not started | - |
