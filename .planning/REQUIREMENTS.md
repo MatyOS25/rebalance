@@ -1,0 +1,101 @@
+# Requirements: RADIUS VLAN Rebalancer
+
+**Defined:** 2026-02-24
+**Core Value:** Distribuicao automatica e inteligente de usuarios entre VLANs para que nenhuma sature, mantendo conexao estavel para 10.000+ usuarios simultaneos
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Foundation
+
+- [ ] **FOUN-01**: System connects to FreeRADIUS MySQL with connection pooling (handles pool exhaustion gracefully)
+- [ ] **FOUN-02**: System loads VLAN definitions from JSON/YAML config file (vlan_id, max_sessions, max_bandwidth_mbps, warning_threshold_pct per VLAN)
+- [ ] **FOUN-03**: Every assignment decision is logged as structured JSON (timestamp, username, vlan_id, session_count, bandwidth_pct, reason)
+- [ ] **FOUN-04**: Custom vlan_state table created in MySQL (InnoDB) for pre-computed VLAN load data with proper indexes
+
+### Auth Hook
+
+- [ ] **HOOK-01**: FreeRADIUS post-auth hook assigns user to least-loaded VLAN (responds in <100ms under load)
+- [ ] **HOOK-02**: Hook writes Tunnel-Type, Tunnel-Medium-Type, Tunnel-Private-Group-ID to radreply for VLAN assignment
+- [ ] **HOOK-03**: VLAN selection algorithm considers both active session count and bandwidth usage per VLAN
+- [ ] **HOOK-04**: Health snapshot cache provides sub-millisecond reads for auth hook decisions
+- [ ] **HOOK-05**: Hash-based deterministic fallback when cache is stale or MySQL is unavailable (never blocks authentication)
+- [ ] **HOOK-06**: Atomic MySQL updates on vlan_state prevent race conditions (UPDATE WHERE current_users < max_users)
+
+### Rate Limiting
+
+- [ ] **RATE-01**: Per-user download/upload rate limits returned in RADIUS auth reply (vendor-specific attributes: Mikrotik-Rate-Limit, WISPr-Bandwidth, or Cisco-AVPair)
+- [ ] **RATE-02**: Rate limit profiles configurable per-VLAN or per-user-group in config file
+- [ ] **RATE-03**: Per-VLAN aggregate bandwidth tracked in monitoring service as input for selection algorithm
+
+### Monitoring Service
+
+- [ ] **MON-01**: Background daemon polls radacct for active sessions per VLAN at configurable interval (default 30s)
+- [ ] **MON-02**: Daemon tracks bandwidth usage per VLAN from radacct interim-update octets
+- [ ] **MON-03**: Stale session detection and cleanup (sessions without AcctUpdateTime beyond configurable threshold)
+- [ ] **MON-04**: Threshold alerting via structured logs when VLAN exceeds configurable capacity percentage
+- [ ] **MON-05**: VLAN exclusion mode — mark VLAN as out-of-rotation without service restart (config reload)
+- [ ] **MON-06**: Daemon runs as systemd service with auto-restart and journal logging
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Enhanced Assignment
+
+- **EASN-01**: Sticky assignment for reconnecting clients (hash-based tiebreaker when VLANs are within threshold)
+- **EASN-02**: Dry-run/simulation mode for testing assignment logic against live data without affecting sessions
+
+### Emergency Rebalancing
+
+- **EREB-01**: Emergency CoA rebalancing via RADIUS Disconnect-Request (RFC 5176) for saturated VLANs
+- **EREB-02**: Rate-limited CoA dispatch (max 5-10/second per VLAN) with jitter to prevent auth storms
+- **EREB-03**: Gradual rebalancing (move 5-10% of users at a time, not mass reassignment)
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Web dashboard / UI | Backend reliability tool; daloRADIUS already provides management UI; adds unnecessary complexity |
+| Real-time mass reassignment of all users | Causes authentication storms and breaks active TCP sessions; Cisco recommends against |
+| Per-user session time limits / quota | Creates massive radacct table growth at 10K+ users; rate limiting achieves fairness |
+| SNMP polling of AP/switch | Requires AP credentials, varies by vendor; radacct interim-updates provide bandwidth signal |
+| Direct FreeRADIUS config modification | Risk of breaking RADIUS server; daloRADIUS manages configs; use MySQL tables only |
+| Captive portal / login page | daloRADIUS/existing infrastructure handles this |
+| Per-VLAN aggregate bandwidth enforcement | Requires network layer traffic shaping (tc/iptables/AP firmware), not RADIUS-level control |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| FOUN-01 | — | Pending |
+| FOUN-02 | — | Pending |
+| FOUN-03 | — | Pending |
+| FOUN-04 | — | Pending |
+| HOOK-01 | — | Pending |
+| HOOK-02 | — | Pending |
+| HOOK-03 | — | Pending |
+| HOOK-04 | — | Pending |
+| HOOK-05 | — | Pending |
+| HOOK-06 | — | Pending |
+| RATE-01 | — | Pending |
+| RATE-02 | — | Pending |
+| RATE-03 | — | Pending |
+| MON-01 | — | Pending |
+| MON-02 | — | Pending |
+| MON-03 | — | Pending |
+| MON-04 | — | Pending |
+| MON-05 | — | Pending |
+| MON-06 | — | Pending |
+
+**Coverage:**
+- v1 requirements: 19 total
+- Mapped to phases: 0
+- Unmapped: 19
+
+---
+*Requirements defined: 2026-02-24*
+*Last updated: 2026-02-24 after initial definition*
