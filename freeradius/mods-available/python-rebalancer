@@ -1,0 +1,38 @@
+# FreeRADIUS rlm_python module configuration for the VLAN rebalancer hook.
+#
+# This file is loaded by FreeRADIUS at startup via rlm_python. On startup,
+# FreeRADIUS calls instantiate() once to initialize the module (load config,
+# create the DB engine, pre-warm the VLAN cache). On every successful
+# authentication FreeRADIUS calls post_auth() to assign the user to the
+# least-loaded VLAN and return Tunnel attributes + Mikrotik-Rate-Limit.
+# On server shutdown FreeRADIUS calls detach() to dispose the DB pool.
+#
+# Module resolution: the import name "vlan_balancer" resolves to the file
+# src/hook/vlan_balancer.py because python_path includes the project root
+# /opt/radius-rebalancer, where src/hook/ is a Python package (has __init__.py).
+# The virtualenv site-packages path is also included so that PyPI dependencies
+# (sqlalchemy, structlog, pydantic) imported by the hook are found at runtime.
+#
+# EAP deployments note: for WPA2-Enterprise (EAP-PEAP / EAP-TTLS), the module
+# must also be added to the inner-tunnel virtual server's post-auth section OR
+# "use_tunneled_reply = yes" must be set in the EAP module config
+# (/etc/freeradius/3.0/mods-enabled/eap). For non-EAP deployments (MAC-auth,
+# captive portal, WPA2-Personal), adding the module to the default virtual
+# server's post-auth section is sufficient.
+
+python python-rebalancer {
+    module = vlan_balancer
+
+    # python_path must include the project root AND the virtualenv site-packages
+    # so that "from src.config.loader import load_config" and "import sqlalchemy"
+    # both work. Adjust the Python version in the venv path to match the server.
+    python_path = /opt/radius-rebalancer:/opt/radius-rebalancer/venv/lib/python3.11/site-packages
+
+    func_instantiate = instantiate
+    func_post_auth   = post_auth
+    func_detach      = detach
+
+    config {
+        config_dir = /etc/radius-rebalancer
+    }
+}

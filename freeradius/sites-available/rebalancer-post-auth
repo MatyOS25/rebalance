@@ -1,0 +1,28 @@
+# Post-auth placement guide for the python-rebalancer module.
+#
+# This is a REFERENCE / DOCUMENTATION FILE — it is NOT symlinked into
+# /etc/freeradius/3.0/sites-available. Its purpose is to document exactly
+# where to add the python-rebalancer call in the existing default virtual
+# server configuration.
+#
+# Add the following line to your existing /etc/freeradius/3.0/sites-enabled/default
+# in the post-auth { } section, AFTER the existing sql module call:
+#
+# post-auth {
+#     ...
+#     sql                 # existing — logs to radpostauth
+#     python-rebalancer   # <-- ADD THIS LINE
+#     ...
+#     Post-Auth-Type REJECT {
+#         ...
+#     }
+# }
+#
+# For WPA2-Enterprise (EAP-PEAP/TTLS), ALSO add to the inner-tunnel
+# virtual server's post-auth section (/etc/freeradius/3.0/sites-enabled/inner-tunnel),
+# OR set use_tunneled_reply = yes in /etc/freeradius/3.0/mods-enabled/eap.
+#
+# WARNING: Do NOT place python-rebalancer in the authorize { } section.
+# authorize fires before credential validation and would increment VLAN slot
+# counters on failed authentication attempts, corrupting the load-balance state.
+# Only post-auth is safe because it fires exclusively on Access-Accept.
