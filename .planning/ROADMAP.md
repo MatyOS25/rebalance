@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - MySQL schema, TOML config loading, structured logging, and connection pool
 - [x] **Phase 2: Monitoring Daemon** - Background service that polls radacct and maintains the vlan_state health snapshot (completed 2026-02-24)
-- [ ] **Phase 3: Auth Hook** - FreeRADIUS rlm_python hook that assigns users to VLANs and applies rate limits at authentication
+- [x] **Phase 3: Auth Hook** - FreeRADIUS rlm_python hook that assigns users to VLANs and applies rate limits at authentication
 - [ ] **Phase 4: Hardening** - Concurrent load validation to confirm the system survives event-scale authentication rates
 
 ## Phase Details
@@ -64,7 +64,7 @@ Plans:
 
 Plans:
 - [x] 03-01-PLAN.md — VLANConfig rate limit extension, hook SQL queries, vlan_balancer.py (selection algorithm, cache, hash fallback, atomic claim, Tunnel/rate-limit reply attrs)
-- [ ] 03-02-PLAN.md — FreeRADIUS mods-available config, site config snippet, install.sh symlink script, radtest integration test
+- [x] 03-02-PLAN.md — FreeRADIUS mods-available config, site config snippet, install.sh symlink script, radtest integration test
 
 ### Phase 4: Hardening
 **Goal**: The full system survives event-scale concurrent authentication without connection pool exhaustion, VLAN over-assignment, or authentication failures
@@ -91,5 +91,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-02-24 |
 | 2. Monitoring Daemon | 2/2 | Complete    | 2026-02-24 |
-| 3. Auth Hook | 1/2 | In progress | - |
+| 3. Auth Hook | 2/2 | Complete    | 2026-02-25 |
 | 4. Hardening | 0/3 | Not started | - |

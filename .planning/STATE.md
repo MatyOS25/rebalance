@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 3 of 4 (Auth Hook)
-Plan: 1 of 2 in current phase
-Status: Phase 3 Plan 1 complete — vlan_balancer.py rlm_python module created
-Last activity: 2026-02-25 — Completed 03-01: vlan_balancer.py rlm_python hook, VLANConfig rate limit fields, CLAIM_VLAN_SLOT and SELECT_VLAN_STATE_ALL queries
+Plan: 2 of 2 in current phase
+Status: Phase 3 Plan 2 complete — FreeRADIUS config, install.sh, and integration test created
+Last activity: 2026-02-25 — Completed 03-02: FreeRADIUS mods-available config, post-auth site snippet, install.sh deployment script, radtest integration test
 
-Progress: [███████░░░] 62%
+Progress: [████████░░] 75%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 7.5 min
-- Total execution time: 0.50 hours
+- Total plans completed: 5
+- Average duration: 5.4 min
+- Total execution time: 0.45 hours
 
 **By Phase:**
 
@@ -29,11 +29,11 @@ Progress: [███████░░░] 62%
 |-------|-------|-------|----------|
 | 01-foundation | 2 | 17 min | 8.5 min |
 | 02-monitoring-daemon | 2 | 9 min | 4.5 min |
-| 03-auth-hook | 1 | 15 min | 15 min |
+| 03-auth-hook | 2 | 17 min | 8.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (15 min), 01-02 (2 min), 02-01 (3 min), 02-02 (6 min), 03-01 (15 min)
-- Trend: -
+- Last 5 plans: 01-02 (2 min), 02-01 (3 min), 02-02 (6 min), 03-01 (15 min), 03-02 (2 min)
+- Trend: Fast (config/deploy plans complete quickly)
 
 *Updated after each plan completion*
 
@@ -64,6 +64,10 @@ Recent decisions affecting current work:
 - [03-01]: Hash fallback reads _config_vlans (loaded at instantiate time) not _vlan_cache — guarantees DB-independent fallback even when cache is empty
 - [03-01]: Atomic CLAIM_VLAN_SLOT UPDATE is the correctness mechanism; cache only determines which VLAN to TRY first (GIL does not prevent concurrent reads of the same cached value)
 - [03-01]: post_auth returns RLM_MODULE_OK (not REJECT) on all failure paths — authentication is never blocked by VLAN assignment failure
+- [03-02]: python_path includes both project root (/opt/radius-rebalancer) AND venv site-packages — both are mandatory for src.* imports and PyPI deps
+- [03-02]: install.sh does NOT auto-restart FreeRADIUS — prints manual restart command; safer for production environments
+- [03-02]: sites-available/rebalancer-post-auth is documentation only (not symlinked) — prevents accidental replacement of operator's existing site config
+- [03-02]: Mikrotik dict check and rate-limit test check are warnings not errors — VLAN assignment is the core feature; rate limiting is optional
 
 ### Pending Todos
 
@@ -78,5 +82,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 03-01-PLAN.md — vlan_balancer.py rlm_python hook module, VLANConfig rate limit fields, CLAIM_VLAN_SLOT and SELECT_VLAN_STATE_ALL queries; ready for 03-02
+Stopped at: Completed 03-02-PLAN.md — FreeRADIUS mods-available config, post-auth site snippet, install.sh deployment script, radtest integration test; Phase 3 complete, ready for Phase 4
 Resume file: None
