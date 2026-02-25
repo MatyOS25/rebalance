@@ -63,7 +63,7 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — VLANConfig rate limit extension, hook SQL queries, vlan_balancer.py (selection algorithm, cache, hash fallback, atomic claim, Tunnel/rate-limit reply attrs)
+- [x] 03-01-PLAN.md — VLANConfig rate limit extension, hook SQL queries, vlan_balancer.py (selection algorithm, cache, hash fallback, atomic claim, Tunnel/rate-limit reply attrs)
 - [ ] 03-02-PLAN.md — FreeRADIUS mods-available config, site config snippet, install.sh symlink script, radtest integration test
 
 ### Phase 4: Hardening
@@ -91,5 +91,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-02-24 |
 | 2. Monitoring Daemon | 2/2 | Complete    | 2026-02-24 |
-| 3. Auth Hook | 0/2 | Not started | - |
+| 3. Auth Hook | 1/2 | In progress | - |
 | 4. Hardening | 0/3 | Not started | - |

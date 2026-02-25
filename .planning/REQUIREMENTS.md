@@ -23,10 +23,14 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **HOOK-05**: Hash-based deterministic fallback when cache is stale or MySQL is unavailable (never blocks authentication)
 - [ ] **HOOK-06**: Atomic MySQL updates on vlan_state prevent race conditions (UPDATE WHERE current_users < max_users)
 
+Note: HOOK-03, HOOK-04, HOOK-05, HOOK-06 implemented in vlan_balancer.py (03-01). Verification against live FreeRADIUS pending (03-02).
+
 ### Rate Limiting
 
 - [ ] **RATE-01**: Per-user download/upload rate limits returned in RADIUS auth reply (vendor-specific attributes: Mikrotik-Rate-Limit, WISPr-Bandwidth, or Cisco-AVPair)
 - [ ] **RATE-02**: Rate limit profiles configurable per-VLAN or per-user-group in config file
+
+Note: RATE-01, RATE-02 implemented in vlan_balancer.py and VLANConfig (03-01). Verification against live FreeRADIUS pending (03-02).
 - [x] **RATE-03**: Per-VLAN aggregate bandwidth tracked in monitoring service as input for selection algorithm
 
 ### Monitoring Service
@@ -77,12 +81,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FOUN-04 | Phase 1 | Complete (01-02) |
 | HOOK-01 | Phase 3 | Pending |
 | HOOK-02 | Phase 3 | Pending |
-| HOOK-03 | Phase 3 | Pending |
-| HOOK-04 | Phase 3 | Pending |
-| HOOK-05 | Phase 3 | Pending |
-| HOOK-06 | Phase 3 | Pending |
-| RATE-01 | Phase 3 | Pending |
-| RATE-02 | Phase 3 | Pending |
+| HOOK-03 | Phase 3 | Implemented (03-01) — verification pending (03-02) |
+| HOOK-04 | Phase 3 | Implemented (03-01) — verification pending (03-02) |
+| HOOK-05 | Phase 3 | Implemented (03-01) — verification pending (03-02) |
+| HOOK-06 | Phase 3 | Implemented (03-01) — verification pending (03-02) |
+| RATE-01 | Phase 3 | Implemented (03-01) — verification pending (03-02) |
+| RATE-02 | Phase 3 | Implemented (03-01) — verification pending (03-02) |
 | RATE-03 | Phase 2 | Complete (02-01) |
 | MON-01 | Phase 2 | Complete (02-01) |
 | MON-02 | Phase 2 | Complete (02-01) |
@@ -98,4 +102,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-24*
-*Last updated: 2026-02-24 after 02-01 — MON-01, MON-02, MON-03, RATE-03 marked complete; polling core implemented*
+*Last updated: 2026-02-25 after 03-01 — HOOK-03, HOOK-04, HOOK-05, HOOK-06, RATE-01, RATE-02 implemented in vlan_balancer.py; verification against live FreeRADIUS pending in 03-02*

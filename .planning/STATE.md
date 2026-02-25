@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** Distribuicao automatica e inteligente de usuarios entre VLANs para que nenhuma sature, mantendo conexao estavel para 10.000+ usuarios simultaneos
-**Current focus:** Phase 2 - Monitoring Daemon
+**Current focus:** Phase 3 - Auth Hook
 
 ## Current Position
 
-Phase: 2 of 4 (Monitoring Daemon)
-Plan: 2 of 2 in current phase (COMPLETE)
-Status: Phase 2 complete — ready for Phase 3
-Last activity: 2026-02-24 — Completed 02-02: daemon.py BlockingScheduler entry point, threshold alerting in poller, systemd unit file
+Phase: 3 of 4 (Auth Hook)
+Plan: 1 of 2 in current phase
+Status: Phase 3 Plan 1 complete — vlan_balancer.py rlm_python module created
+Last activity: 2026-02-25 — Completed 03-01: vlan_balancer.py rlm_python hook, VLANConfig rate limit fields, CLAIM_VLAN_SLOT and SELECT_VLAN_STATE_ALL queries
 
-Progress: [█████░░░░░] 50%
+Progress: [███████░░░] 62%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 6.7 min
-- Total execution time: 0.33 hours
+- Total plans completed: 4
+- Average duration: 7.5 min
+- Total execution time: 0.50 hours
 
 **By Phase:**
 
@@ -29,9 +29,10 @@ Progress: [█████░░░░░] 50%
 |-------|-------|-------|----------|
 | 01-foundation | 2 | 17 min | 8.5 min |
 | 02-monitoring-daemon | 2 | 9 min | 4.5 min |
+| 03-auth-hook | 1 | 15 min | 15 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (15 min), 01-02 (2 min), 02-01 (3 min), 02-02 (6 min)
+- Last 5 plans: 01-01 (15 min), 01-02 (2 min), 02-01 (3 min), 02-02 (6 min), 03-01 (15 min)
 - Trend: -
 
 *Updated after each plan completion*
@@ -59,6 +60,10 @@ Recent decisions affecting current work:
 - [Phase 02-02]: BlockingScheduler used as process lifetime — scheduler IS the process, blocks main thread until shutdown()
 - [Phase 02-02]: SIGHUP handler sets threading.Event flag only — no I/O inside signal handler to prevent deadlock
 - [Phase 02-02]: SIGHUP reload calls sync_vlans_from_config immediately — inactive VLANs get is_active=0 without waiting for next poll cycle
+- [03-01]: radiusd import wrapped in try/except with _RadiousdStub — allows module import and testing outside FreeRADIUS without mock setup
+- [03-01]: Hash fallback reads _config_vlans (loaded at instantiate time) not _vlan_cache — guarantees DB-independent fallback even when cache is empty
+- [03-01]: Atomic CLAIM_VLAN_SLOT UPDATE is the correctness mechanism; cache only determines which VLAN to TRY first (GIL does not prevent concurrent reads of the same cached value)
+- [03-01]: post_auth returns RLM_MODULE_OK (not REJECT) on all failure paths — authentication is never blocked by VLAN assignment failure
 
 ### Pending Todos
 
@@ -72,6 +77,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-24
-Stopped at: Completed 02-02-PLAN.md — daemon.py BlockingScheduler entry point, threshold alerting in poller, systemd unit; Phase 2 monitoring daemon complete; ready for Phase 3
+Last session: 2026-02-25
+Stopped at: Completed 03-01-PLAN.md — vlan_balancer.py rlm_python hook module, VLANConfig rate limit fields, CLAIM_VLAN_SLOT and SELECT_VLAN_STATE_ALL queries; ready for 03-02
 Resume file: None
