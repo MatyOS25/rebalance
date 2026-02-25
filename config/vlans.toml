@@ -6,6 +6,8 @@ max_bandwidth_mbps = 1000.0
 warning_threshold_pct = 80
 priority = 1
 active = true
+rate_limit_down_kbps = 20480   # 20 Mbps down
+rate_limit_up_kbps = 10240     # 10 Mbps up
 
 [[vlans]]
 vlan_id = 20
@@ -15,3 +17,5 @@ max_bandwidth_mbps = 1000.0
 warning_threshold_pct = 80
 priority = 1
 active = true
+rate_limit_down_kbps = 10240   # 10 Mbps down
+rate_limit_up_kbps = 5120      # 5 Mbps up

@@ -79,6 +79,37 @@ SELECT_VLAN_BY_ID = text(
 )
 
 # ---------------------------------------------------------------------------
+# vlan_state SELECT — authentication hook cache
+# ---------------------------------------------------------------------------
+
+# Read all active VLAN rows for the hook's in-memory cache.
+# No ORDER BY — the Python selection algorithm sorts by composite score.
+# Columns match vlan_state schema exactly; no SELECT * to avoid surprises
+# when the table schema changes.
+SELECT_VLAN_STATE_ALL = text(
+    """
+    SELECT vlan_id, vlan_name, current_users, max_users,
+           bandwidth_pct, priority, is_active
+    FROM rebalancer.vlan_state
+    WHERE is_active = 1
+    """
+)
+
+# Atomic conditional increment — race prevention (HOOK-06).
+# Returns rowcount 1 on success; rowcount 0 if the VLAN is full or inactive.
+# This is an InnoDB row-level lock operation; safe under concurrent auth load.
+# The hook retries with the next best candidate if rowcount == 0.
+CLAIM_VLAN_SLOT = text(
+    """
+    UPDATE rebalancer.vlan_state
+    SET current_users = current_users + 1
+    WHERE vlan_id = :vlan_id
+      AND is_active = 1
+      AND current_users < max_users
+    """
+)
+
+# ---------------------------------------------------------------------------
 # radacct aggregation — monitoring daemon
 # ---------------------------------------------------------------------------
 

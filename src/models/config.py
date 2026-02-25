@@ -22,6 +22,8 @@ class VLANConfig(BaseModel):
     warning_threshold_pct: int
     priority: int = 1  # optional, default 1 — used for tiebreaking in VLAN selection
     active: bool = True  # optional, default True — set to false to exclude VLAN from assignment
+    rate_limit_down_kbps: int = 0  # 0 = no rate limit; Mikrotik-Rate-Limit download (RATE-02)
+    rate_limit_up_kbps: int = 0  # 0 = no rate limit; Mikrotik-Rate-Limit upload (RATE-02)
 
     @field_validator("warning_threshold_pct")
     @classmethod
