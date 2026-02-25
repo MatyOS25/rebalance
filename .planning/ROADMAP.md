@@ -48,7 +48,7 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md — Config model extensions (MonitoringConfig, VLANConfig.active), radacct aggregation query, poll_and_update function with bandwidth calculation
-- [ ] 02-02-PLAN.md — Daemon entry point (BlockingScheduler, signal handlers), threshold alerting, SIGHUP config reload, systemd unit file
+- [x] 02-02-PLAN.md — Daemon entry point (BlockingScheduler, signal handlers), threshold alerting, SIGHUP config reload, systemd unit file
 
 ### Phase 3: Auth Hook
 **Goal**: Every FreeRADIUS authentication assigns the user to the least-loaded VLAN in under 100ms, returns rate limit attributes, and never blocks authentication even when MySQL is unavailable
@@ -60,13 +60,11 @@ Plans:
   3. VLAN selection accounts for both active session count and bandwidth usage per VLAN (not session count alone)
   4. When MySQL is shut down during a radtest run, authentication still succeeds with a hash-based deterministic VLAN fallback (no authentication failure)
   5. Concurrent radtest invocations do not assign more users to a VLAN than its configured max_sessions (atomic UPDATE prevents race)
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 03-01: rlm_python hook skeleton, vlan_state read, VLAN selection algorithm (session-count + bandwidth weight)
-- [ ] 03-02: Tunnel attribute return (HOOK-02), per-user rate limit attributes (RATE-01, RATE-02)
-- [ ] 03-03: Health snapshot cache for sub-millisecond reads (HOOK-04), hash-based fallback (HOOK-05), atomic UPDATE race prevention (HOOK-06)
-- [ ] 03-04: FreeRADIUS site config, install.sh symlink script, integration test with radtest
+- [ ] 03-01-PLAN.md — VLANConfig rate limit extension, hook SQL queries, vlan_balancer.py (selection algorithm, cache, hash fallback, atomic claim, Tunnel/rate-limit reply attrs)
+- [ ] 03-02-PLAN.md — FreeRADIUS mods-available config, site config snippet, install.sh symlink script, radtest integration test
 
 ### Phase 4: Hardening
 **Goal**: The full system survives event-scale concurrent authentication without connection pool exhaustion, VLAN over-assignment, or authentication failures
@@ -93,5 +91,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-02-24 |
 | 2. Monitoring Daemon | 2/2 | Complete    | 2026-02-24 |
-| 3. Auth Hook | 0/4 | Not started | - |
+| 3. Auth Hook | 0/2 | Not started | - |
 | 4. Hardening | 0/3 | Not started | - |
