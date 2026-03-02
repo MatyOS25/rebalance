@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - MySQL schema, TOML config loading, structured logging, and connection pool
 - [x] **Phase 2: Monitoring Daemon** - Background service that polls radacct and maintains the vlan_state health snapshot (completed 2026-02-24)
 - [x] **Phase 3: Auth Hook** - FreeRADIUS rlm_python hook that assigns users to VLANs and applies rate limits at authentication
-- [ ] **Phase 4: Hardening** - Concurrent load validation to confirm the system survives event-scale authentication rates
+- [ ] **Phase 4: Hardening** - Concurrent load validation to confirm the system survives event-scale authentication rates (in progress — 2/3 plans done)
 
 ## Phase Details
 
@@ -75,11 +75,11 @@ Plans:
   2. No VLAN receives more concurrent sessions than its configured max_sessions across a 100-concurrent-auth load test run
   3. Simulating an AP reboot (stopping accounting updates for sessions) causes the daemon to correctly expire stale sessions within the configured threshold window
   4. Prometheus metrics endpoint serves vlan_utilization and auth_rate counters that reflect the load test results
-**Plans:** 3 plans
+**Plans:** 2/3 plans complete
 
 Plans:
 - [x] 04-01-PLAN.md — Test user SQL script, parallel radtest load test (100 concurrent), MySQL connection pool status verification (SHOW STATUS)
-- [ ] 04-02-PLAN.md — VLAN capacity enforcement test (80%-capacity concurrent auths), SQL over-assignment assertion, log analysis
+- [x] 04-02-PLAN.md — VLAN capacity enforcement test (80%-capacity concurrent auths), SQL over-assignment assertion, log analysis
 - [ ] 04-03-PLAN.md — Prometheus metrics exporter module + daemon integration, stale session simulation (AP reboot), /metrics scrape verification
 
 ## Progress
@@ -92,4 +92,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Foundation | 2/2 | Complete | 2026-02-24 |
 | 2. Monitoring Daemon | 2/2 | Complete    | 2026-02-24 |
 | 3. Auth Hook | 2/2 | Complete    | 2026-02-25 |
-| 4. Hardening | 1/3 | In progress | - |
+| 4. Hardening | 2/3 | In Progress | 2026-03-02 |
