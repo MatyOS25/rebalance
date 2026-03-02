@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - MySQL schema, TOML config loading, structured logging, and connection pool
 - [x] **Phase 2: Monitoring Daemon** - Background service that polls radacct and maintains the vlan_state health snapshot (completed 2026-02-24)
 - [x] **Phase 3: Auth Hook** - FreeRADIUS rlm_python hook that assigns users to VLANs and applies rate limits at authentication
-- [ ] **Phase 4: Hardening** - Concurrent load validation to confirm the system survives event-scale authentication rates (in progress — 2/3 plans done)
+- [x] **Phase 4: Hardening** - Concurrent load validation to confirm the system survives event-scale authentication rates (completed 2026-03-02 — 3/3 plans done)
 
 ## Phase Details
 
