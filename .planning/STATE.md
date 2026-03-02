@@ -23,9 +23,9 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 4 of 4 (Hardening)
-Plan: 1 of 3 in current phase
-Status: Phase 4 Plan 1 complete — load test SQL script, parallel radtest shell script, MySQL pool status check script created
-Last activity: 2026-03-02 — Completed 04-01: gen_load_users.sql (100 loadtest users), load_test_100.sh (100-parallel xargs radtest), check_pool_status.sh (SHOW STATUS assertions)
+Plan: 2 of 3 in current phase
+Status: Phase 4 Plan 2 complete — VLAN capacity enforcement test script and SQL assertion query created
+Last activity: 2026-03-02 — Completed 04-02: capacity_test.sh (80%-capacity burst test via xargs -P 50, dynamic user creation, immediate SQL assertion), assert_no_overassignment.sql (status report + violation count gate)
 
 Progress: [█████████░] 88%
 
@@ -43,14 +43,13 @@ Progress: [█████████░] 88%
 | 01-foundation | 2 | 17 min | 8.5 min |
 | 02-monitoring-daemon | 2 | 9 min | 4.5 min |
 | 03-auth-hook | 2 | 17 min | 8.5 min |
-| 04-hardening | 1/3 | 7 min | 7 min |
+| 04-hardening | 2/3 | 8 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-01 (3 min), 02-02 (6 min), 03-01 (15 min), 03-02 (2 min), 04-01 (7 min)
+- Last 5 plans: 02-02 (6 min), 03-01 (15 min), 03-02 (2 min), 04-01 (7 min), 04-02 (1 min)
 - Trend: Stable (test/script plans complete quickly)
 
 *Updated after each plan completion*
-| Phase 04-hardening P02 | 1 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -101,5 +100,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Completed 04-01-PLAN.md — load test SQL (gen_load_users.sql), parallel radtest script (load_test_100.sh), MySQL pool status check (check_pool_status.sh); Phase 4 Plan 1 complete, ready for 04-02
+Stopped at: Completed 04-02-PLAN.md — VLAN capacity enforcement stress test (capacity_test.sh), standalone SQL assertion (assert_no_overassignment.sql), log analysis section; Phase 4 Plan 2 complete, ready for 04-03
 Resume file: None
