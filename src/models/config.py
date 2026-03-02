@@ -45,6 +45,7 @@ class MonitoringConfig(BaseModel):
 
     poll_interval_seconds: int = 30  # MON-01 default: poll every 30 seconds
     stale_session_threshold_seconds: int = 300  # MON-03 default: 5 minutes
+    metrics_port: int = 9101  # Prometheus scrape endpoint port (default 9101 to avoid node_exporter conflict)
 
 
 class DatabaseConfig(BaseModel):

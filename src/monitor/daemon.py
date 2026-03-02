@@ -32,6 +32,7 @@ from src.config.loader import load_config
 from src.db.engine import create_db_engine
 from src.db.schema import ensure_schema, sync_vlans_from_config
 from src.logging_setup.setup import configure_logging
+from src.monitor.metrics import start_metrics_server
 from src.monitor.poller import poll_and_update
 
 log = structlog.get_logger(__name__)
@@ -50,6 +51,7 @@ def main() -> None:
       3. Create SQLAlchemy engine (connection pool).
       4. Ensure rebalancer DB and vlan_state table exist (idempotent DDL).
       5. Sync VLANs from config into vlan_state (startup UPSERT).
+      5.5. Start Prometheus metrics server on configured port (default 9101).
       6. Build BlockingScheduler with single-thread executor.
       7. Register poll_and_update as the scheduled job.
       8. Register SIGTERM, SIGINT, SIGHUP signal handlers.
@@ -70,6 +72,11 @@ def main() -> None:
 
     # --- Step 5: Sync VLANs from config to vlan_state ---
     sync_vlans_from_config(engine, config.vlans)
+
+    # --- Step 5.5: Start Prometheus metrics server ---
+    metrics_port = config.monitoring.metrics_port
+    start_metrics_server(metrics_port)
+    log.info("daemon.metrics_server_started", port=metrics_port)
 
     # --- Step 6: Mutable config container for SIGHUP reload ---
     # A single-element list lets the signal handler swap config without a lock

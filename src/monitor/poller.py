@@ -26,6 +26,7 @@ from src.config.loader import load_config
 from src.db.queries import AGGREGATE_SESSIONS_BY_VLAN, UPDATE_VLAN_STATE_COUNTERS
 from src.db.schema import sync_vlans_from_config
 from src.models.config import AppConfig, VLANConfig
+from src.monitor.metrics import update_vlan_metrics
 
 # Bandwidth conversion constants (Pitfall 6 — use metric Mbps, not MiB)
 BITS_PER_BYTE = 8
@@ -147,6 +148,7 @@ def poll_and_update(
             total_sessions_found = sum(r["session_count"] for r in aggregation.values())
 
             # --- Step d: iterate ALL configured VLANs and UPSERT vlan_state ---
+            metrics_rows: list[dict] = []
             for vlan in vlans:
                 row_data = aggregation.get(vlan.vlan_id, {
                     "session_count": 0,
@@ -207,9 +209,25 @@ def poll_and_update(
                         "is_active": 1 if vlan.active else 0,
                     },
                 )
+                metrics_rows.append({
+                    'vlan_id': vlan.vlan_id,
+                    'vlan_name': vlan.name,
+                    'current_users': session_count,
+                    'max_users': vlan.max_sessions,
+                })
 
             # --- Step e: commit transaction ---
             conn.commit()
+
+        # Update Prometheus gauges after successful commit — wrapped in try/except
+        # so a missing prometheus_client installation does not crash the daemon.
+        try:
+            update_vlan_metrics(metrics_rows)
+        except Exception as metrics_exc:  # noqa: BLE001
+            logger.warning(
+                "monitor.metrics_update_failed",
+                error=str(metrics_exc),
+            )
 
         # --- Step f: log success ---
         logger.info(
