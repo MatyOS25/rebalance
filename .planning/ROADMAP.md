@@ -75,12 +75,12 @@ Plans:
   2. No VLAN receives more concurrent sessions than its configured max_sessions across a 100-concurrent-auth load test run
   3. Simulating an AP reboot (stopping accounting updates for sessions) causes the daemon to correctly expire stale sessions within the configured threshold window
   4. Prometheus metrics endpoint serves vlan_utilization and auth_rate counters that reflect the load test results
-**Plans**: TBD
+**Plans:** 3 plans
 
 Plans:
-- [ ] 04-01: Parallel radtest load test suite, connection pool sizing verification (SHOW STATUS)
-- [ ] 04-02: VLAN capacity enforcement test (concurrent auths must not exceed max_sessions)
-- [ ] 04-03: Stale session simulation (AP reboot test), Prometheus metrics scraping confirmation
+- [ ] 04-01-PLAN.md — Test user SQL script, parallel radtest load test (100 concurrent), MySQL connection pool status verification (SHOW STATUS)
+- [ ] 04-02-PLAN.md — VLAN capacity enforcement test (80%-capacity concurrent auths), SQL over-assignment assertion, log analysis
+- [ ] 04-03-PLAN.md — Prometheus metrics exporter module + daemon integration, stale session simulation (AP reboot), /metrics scrape verification
 
 ## Progress
 
