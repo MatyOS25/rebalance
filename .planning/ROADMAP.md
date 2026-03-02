@@ -78,7 +78,7 @@ Plans:
 **Plans:** 3 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — Test user SQL script, parallel radtest load test (100 concurrent), MySQL connection pool status verification (SHOW STATUS)
+- [x] 04-01-PLAN.md — Test user SQL script, parallel radtest load test (100 concurrent), MySQL connection pool status verification (SHOW STATUS)
 - [ ] 04-02-PLAN.md — VLAN capacity enforcement test (80%-capacity concurrent auths), SQL over-assignment assertion, log analysis
 - [ ] 04-03-PLAN.md — Prometheus metrics exporter module + daemon integration, stale session simulation (AP reboot), /metrics scrape verification
 
@@ -92,4 +92,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Foundation | 2/2 | Complete | 2026-02-24 |
 | 2. Monitoring Daemon | 2/2 | Complete    | 2026-02-24 |
 | 3. Auth Hook | 2/2 | Complete    | 2026-02-25 |
-| 4. Hardening | 0/3 | Not started | - |
+| 4. Hardening | 1/3 | In progress | - |

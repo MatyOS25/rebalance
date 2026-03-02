@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-02T14:06:41.103Z"
+last_updated: "2026-03-02T16:26:15.182Z"
 progress:
-  total_phases: 3
+  total_phases: 4
   completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 9
+  completed_plans: 8
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** Distribuicao automatica e inteligente de usuarios entre VLANs para que nenhuma sature, mantendo conexao estavel para 10.000+ usuarios simultaneos
-**Current focus:** Phase 3 - Auth Hook
+**Current focus:** Phase 4 - Hardening
 
 ## Current Position
 
-Phase: 3 of 4 (Auth Hook)
-Plan: 2 of 2 in current phase
-Status: Phase 3 Plan 2 complete — FreeRADIUS config, install.sh, and integration test created
-Last activity: 2026-02-25 — Completed 03-02: FreeRADIUS mods-available config, post-auth site snippet, install.sh deployment script, radtest integration test
+Phase: 4 of 4 (Hardening)
+Plan: 1 of 3 in current phase
+Status: Phase 4 Plan 1 complete — load test SQL script, parallel radtest shell script, MySQL pool status check script created
+Last activity: 2026-03-02 — Completed 04-01: gen_load_users.sql (100 loadtest users), load_test_100.sh (100-parallel xargs radtest), check_pool_status.sh (SHOW STATUS assertions)
 
-Progress: [████████░░] 75%
+Progress: [█████████░] 88%
 
 ## Performance Metrics
 
@@ -43,12 +43,14 @@ Progress: [████████░░] 75%
 | 01-foundation | 2 | 17 min | 8.5 min |
 | 02-monitoring-daemon | 2 | 9 min | 4.5 min |
 | 03-auth-hook | 2 | 17 min | 8.5 min |
+| 04-hardening | 1/3 | 7 min | 7 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (2 min), 02-01 (3 min), 02-02 (6 min), 03-01 (15 min), 03-02 (2 min)
-- Trend: Fast (config/deploy plans complete quickly)
+- Last 5 plans: 02-01 (3 min), 02-02 (6 min), 03-01 (15 min), 03-02 (2 min), 04-01 (7 min)
+- Trend: Stable (test/script plans complete quickly)
 
 *Updated after each plan completion*
+| Phase 04-hardening P02 | 1 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -81,6 +83,10 @@ Recent decisions affecting current work:
 - [03-02]: install.sh does NOT auto-restart FreeRADIUS — prints manual restart command; safer for production environments
 - [03-02]: sites-available/rebalancer-post-auth is documentation only (not symlinked) — prevents accidental replacement of operator's existing site config
 - [03-02]: Mikrotik dict check and rate-limit test check are warnings not errors — VLAN assignment is the core feature; rate limiting is optional
+- [04-01]: xargs -P radtest (not radclient -p) chosen for load test — distinct usernames per process required, xargs -P provides true OS-level parallelism
+- [04-01]: Pool ceiling (15) hardcoded in check_pool_status.sh to match DatabaseConfig defaults (pool_size=10 + max_overflow=5) — no runtime config read needed in test script
+- [04-01]: check_pool_status.sh runs mysql --version + SELECT @@version to capture MariaDB vs MySQL distinction before assertions
+- [Phase 04-hardening]: xargs -P 50 cap prevents fork-bomb while stressing InnoDB CLAIM_VLAN_SLOT lock; 80% capacity threshold keeps test below CAPACITY_THRESHOLD to preserve atomic claim path
 
 ### Pending Todos
 
@@ -94,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-25
-Stopped at: Completed 03-02-PLAN.md — FreeRADIUS mods-available config, post-auth site snippet, install.sh deployment script, radtest integration test; Phase 3 complete, ready for Phase 4
+Last session: 2026-03-02
+Stopped at: Completed 04-01-PLAN.md — load test SQL (gen_load_users.sql), parallel radtest script (load_test_100.sh), MySQL pool status check (check_pool_status.sh); Phase 4 Plan 1 complete, ready for 04-02
 Resume file: None
